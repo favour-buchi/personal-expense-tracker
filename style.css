@@ -1,0 +1,163 @@
+/* --- Modern SaaS Theme Variables --- */
+:root {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --primary: #4f46e5;
+    --income: #10b981;
+    --expense: #ef4444;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 450px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- Dashboard Section --- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.balance-card {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.balance-card h3 {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.balance-card h2 {
+    font-size: 2.5rem;
+    margin-top: 0.5rem;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.income-box h4, .expense-box h4 {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.money {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.money.plus { color: var(--income); }
+.money.minus { color: var(--expense); }
+
+/* --- Form Section --- */
+.form-section { margin-bottom: 2rem; }
+
+.form-control { margin-bottom: 1rem; }
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover { background-color: #4338ca; }
+
+/* --- History List --- */
+.transaction-list {
+    list-style: none;
+    margin-bottom: 1rem;
+}
+
+.transaction-list li {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    position: relative;
+    transition: transform 0.2s;
+}
+
+/* Color-coded side bar */
+.transaction-list li.plus { border-right: 5px solid var(--income); }
+.transaction-list li.minus { border-right: 5px solid var(--expense); }
+
+.btn-clear {
+    width: 100%;
+    background: none;
+    border: 1px dashed var(--text-muted);
+    color: var(--text-muted);
+    padding: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-clear:hover { background: #f1f5f9; }
