@@ -34,12 +34,11 @@ function setLocalStorage() {
 }
 
 function updateValues(transaction) {
-  if (transaction == []) return
 
   const amounts = transaction.map(txn => txn.amount )
-  const total = amounts.reduce( (acc, curr) => acc += curr)
-  const income = amounts.filter(curr => curr > 0).reduce( (acc, curr) => acc += curr, 0)
-  const expenses = amounts.filter(curr => curr < 0).reduce((acc, curr) => acc += curr, 0)
+  const total = amounts.reduce( (acc, curr) => acc + curr, 0)
+  const income = amounts.filter(curr => curr > 0).reduce( (acc, curr) => acc + curr, 0)
+  const expenses = amounts.filter(curr => curr < 0).reduce((acc, curr) => acc + curr, 0)
   // income += +formObject.amount
   // const formatIncome = formatCur(income, 'en-US', 'USD')
     
@@ -54,8 +53,6 @@ function updateValues(transaction) {
 // render(transactions)
 
 function render(transaction) {
-  if (transaction == []) return
-
   const markup = transaction.map(txn => {
     return `
         <li class="${txn.amount > 0 ? 'plus' : 'minus'} transaction" data-id = "${txn.id}">
